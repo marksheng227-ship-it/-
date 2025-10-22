@@ -1,0 +1,27 @@
+
+services:
+  - type: web
+    name: receipt-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    rootDir: backend
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PORT
+        value: 10000
+  - type: web
+    name: receipt-frontend
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        # After the backend deploys, update this value to the backend URL, e.g. https://receipt-backend.onrender.com
+        value: https://YOUR-BACKEND-URL.example.com
